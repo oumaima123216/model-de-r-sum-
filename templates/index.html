@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Résumer vos documents QHSE</title>
+
+  <!-- CSS DIRECTEMENT INTÉGRÉ -->
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: #0f172a;
+      color: white;
+      overflow-x: hidden;
+    }
+    .hero-section {
+      text-align: center;
+      padding: 50px 20px;
+    }
+    .hero-title {
+      font-size: 3rem;
+      margin-bottom: 15px;
+      color: #38bdf8;
+    }
+    .hero-subtitle {
+      font-size: 1.2rem;
+      color: #cbd5e1;
+    }
+    .ai-badge {
+      display: inline-block;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: #1e293b;
+      color: #38bdf8;
+      font-size: 0.9rem;
+      margin-bottom: 15px;
+    }
+    .upload-section {
+      display: flex;
+      justify-content: center;
+      padding: 30px;
+    }
+    .upload-container {
+      border: 2px dashed #38bdf8;
+      border-radius: 16px;
+      padding: 40px;
+      text-align: center;
+      max-width: 600px;
+      background: rgba(30, 41, 59, 0.6);
+      transition: 0.3s;
+    }
+    .upload-container:hover {
+      background: rgba(30, 41, 59, 0.8);
+    }
+    .upload-icon {
+      font-size: 3rem;
+      margin-bottom: 10px;
+    }
+    .upload-text {
+      font-size: 1.2rem;
+      margin-bottom: 5px;
+    }
+    .upload-subtext {
+      font-size: 0.9rem;
+      color: #94a3b8;
+      margin-bottom: 10px;
+    }
+    .file-input-btn {
+      display: inline-block;
+      background: #38bdf8;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: 0.3s;
+    }
+    .file-input-btn:hover {
+      background: #0ea5e9;
+    }
+    input[type="file"] {
+      display: none;
+    }
+    .submit-btn-advanced {
+      margin-top: 20px;
+      background: #22c55e;
+      border: none;
+      color: white;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .submit-btn-advanced:hover {
+      background: #16a34a;
+    }
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      padding: 40px;
+    }
+    .result-card-advanced {
+      background: #1e293b;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+      transition: 0.3s;
+    }
+    .result-card-advanced:hover {
+      transform: translateY(-5px);
+    }
+    .card-header-advanced {
+      margin-bottom: 15px;
+    }
+    .card-title {
+      font-size: 1.4rem;
+      font-weight: bold;
+      color: #38bdf8;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card-subtitle {
+      font-size: 0.9rem;
+      color: #94a3b8;
+    }
+    .card-content-advanced {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: #f1f5f9;
+    }
+    .back-btn-advanced {
+      display: inline-block;
+      margin: 30px auto;
+      padding: 12px 24px;
+      border-radius: 8px;
+      background: #f87171;
+      color: white;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+    .back-btn-advanced:hover {
+      background: #ef4444;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- UPLOAD -->
+  {% if not resumecourt %}
+  <div class="hero-section">
+    
+    <h1 class="hero-title">Résumer vos documents QHSE</h1>
+    <p class="hero-subtitle">Transformez vos documents PDF en résumés </p>
+  </div>
+
+  <div class="upload-section">
+    <form action="/" method="post" enctype="multipart/form-data">
+      <div class="upload-container">
+        <div class="upload-icon">📄</div>
+        <div class="upload-text">Glissez-déposez votre PDF ici</div>
+        <div class="upload-subtext">ou cliquez pour sélectionner un fichier</div>
+        <label for="fileInput" class="file-input-btn">Sélectionner PDF</label>
+        <input type="file" id="fileInput" name="pdf" required accept=".pdf">
+        <br>
+        <button type="submit" class="submit-btn-advanced">🚀 Lancer le résumé </button>
+      </div>
+    </form>
+  </div>
+  {% endif %}
+
+  <!-- RÉSULTATS -->
+  {% if resumecourt %}
+  <div class="hero-section">
+    <h1 class="hero-title">Analyse Terminée ✅</h1>
+    <p class="hero-subtitle">Document : {{ titre }}</p>
+  </div>
+
+  <div class="results-grid">
+    <div class="result-card-advanced">
+      <div class="card-header-advanced">
+        <div class="card-title">⚡ Résumé Express</div>
+        <div class="card-subtitle">Lecture 30s</div>
+      </div>
+      <div class="card-content-advanced">{{ resumecourt|safe }}</div>
+    </div>
+
+    <div class="result-card-advanced">
+      <div class="card-header-advanced">
+        <div class="card-title">📊 Analyse Détaillée</div>
+        <div class="card-subtitle">Lecture 2 min</div>
+      </div>
+      <div class="card-content-advanced">{{ resumemoy|safe }}</div>
+    </div>
+
+    <div class="result-card-advanced">
+      <div class="card-header-advanced">
+        <div class="card-title">🧠 Rapport Complet</div>
+        <div class="card-subtitle">Lecture 5 min</div>
+      </div>
+      <div class="card-content-advanced">{{ resumelong|safe }}</div>
+    </div>
+  </div>
+
+  <div style="text-align: center;">
+    <a href="/" class="back-btn-advanced">← Analyser un autre document</a>
+  </div>
+  {% endif %}
+
+</body>
+</html>
